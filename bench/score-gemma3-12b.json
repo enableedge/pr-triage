@@ -1,0 +1,127 @@
+{
+  "engine": "ollama/gemma3:12b",
+  "correct": 10,
+  "total": 12,
+  "rows": [
+    {
+      "title": "notifies the email service when a todo is created",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test is failing because it cannot resolve the hostname `notify-service.internal.example`, as indicated by the `getaddrinfo ENOTFOUND` error and the `dns_failure` signal. This suggests a DNS resolution problem or the service is not running."
+    },
+    {
+      "title": "generates the monthly report",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test is failing because the reporting database is unavailable, as indicated by the `ECONNREFUSED` error and the `connection_refused` signal. This suggests the reporting database is not running or not reachable."
+    },
+    {
+      "title": "loads the partner dashboard",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "medium",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The page load timed out, suggesting an issue with the network or the server hosting the partner dashboard. The error message \"Timeout 8000ms exceeded\" while navigating to \"http://10.255.255.1/dashboard\" indicates a slow response or unavailability."
+    },
+    {
+      "title": "deleting a todo removes it",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test expects a 404 status code after deleting a todo, but the API is returning a 200 status code instead. This indicates a bug in the API logic where it's not correctly handling the deletion of a todo and returning an unexpected status code."
+    },
+    {
+      "title": "filters completed todos",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test expects only one completed todo to be returned when the API returns three. The received array shows three completed todos: `[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 3, \"title\": \"Master automation\"}]`"
+    },
+    {
+      "title": "returns a todo with a display title",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test attempts to call a function `formatTitle` that is not defined within the test's scope, as indicated by the error `ReferenceError: formatTitle is not defined` on line 25. This suggests the function is either missing or not imported correctly."
+    },
+    {
+      "title": "reports live stats",
+      "expected": "flaky",
+      "got": "flaky",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test timed out on the GET request to `/api/stats` (timeout: 2000ms) but passed on retry, indicating a non-deterministic issue likely related to network latency or server load. The error message 'Timeout Nms exceeded' and the 'passed_on_retry' signal strongly suggest this."
+    },
+    {
+      "title": "shows the seeded todos on first load",
+      "expected": "test_code",
+      "got": "real_bug",
+      "conf": "medium",
+      "by": "llm",
+      "ok": false,
+      "ambiguous": true,
+      "cause": "The test expects 4 todo items to be present on page load, but only 3 are found. This suggests a discrepancy between the expected state (seeded data) and the actual state rendered by the application, which points to a real bug in the application's data fetching or rendering logic. The 'assertion_mismatch' signal confirms this."
+    },
+    {
+      "title": "adds a todo with the title the user typed",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test expects the todo title to be 'Buy Milk', but the application renders it as 'buy milk' (lowercase). This indicates a discrepancy between the expected and actual behavior of the application, suggesting a bug in the application's rendering logic."
+    },
+    {
+      "title": "shows the new total right after adding a todo",
+      "expected": "flaky",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": false,
+      "ambiguous": false,
+      "cause": "The test expects the total number of todos to be '4', but the application displays '3'. This indicates a bug in the application's logic for calculating and displaying the total number of todos, likely related to how new todos are added and counted."
+    },
+    {
+      "title": "can type into the new todo field",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "medium",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test attempts to fill a field using `getByTestId('todo-inputt')`, but the selector likely doesn't match the intended element, as indicated by the 'element_not_found' signal and the error message \"Element never appeared\". The test should be updated to use the correct selector for the input field."
+    },
+    {
+      "title": "completes a todo from the list",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test attempts to check a checkbox using the selector '.todo-checkbox', but this selector matches multiple elements, leading to a strict mode violation. The error message explicitly lists the three matching elements."
+    }
+  ]
+}

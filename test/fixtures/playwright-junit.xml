@@ -1,0 +1,828 @@
+<testsuites id="" name="" tests="12" failures="11" skipped="0" errors="0" time="99.938441">
+<testsuite name="integrations.spec.js" timestamp="2026-11-27T16:09:17.491Z" hostname="chromium" tests="3" failures="3" skipped="0" time="54.401" errors="0">
+<testcase name="notifies the email service when a todo is created" classname="integrations.spec.js" time="0.055">
+<failure message="integrations.spec.js:7:1 notifies the email service when a todo is created" type="FAILURE">
+<![CDATA[  [chromium] › integrations.spec.js:7:1 › notifies the email service when a todo is created ────────
+
+    Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example
+    Call log:
+      - → POST http://notify-service.internal.example/hooks/todo-created
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 31
+
+
+       8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });
+       9 |   const todo = await created.json();
+    > 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });
+         |                             ^
+      11 |   expect(res.ok()).toBeTruthy();
+      12 | });
+      13 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example
+    Call log:
+      - → POST http://notify-service.internal.example/hooks/todo-created
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 31
+
+
+       8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });
+       9 |   const todo = await created.json();
+    > 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });
+         |                             ^
+      11 |   expect(res.ok()).toBeTruthy();
+      12 | });
+      13 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example
+    Call log:
+      - → POST http://notify-service.internal.example/hooks/todo-created
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 31
+
+
+       8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });
+       9 |   const todo = await created.json();
+    > 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });
+         |                             ^
+      11 |   expect(res.ok()).toBeTruthy();
+      12 | });
+      13 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29
+]]>
+</failure>
+</testcase>
+<testcase name="generates the monthly report" classname="integrations.spec.js" time="0.042">
+<failure message="integrations.spec.js:14:1 generates the monthly report" type="FAILURE">
+<![CDATA[  [chromium] › integrations.spec.js:14:1 › generates the monthly report ────────────────────────────
+
+    Error: {"error":"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 503
+
+      14 | test('generates the monthly report', async ({ request }) => {
+      15 |   const res = await request.get('/api/reports/monthly');
+    > 16 |   expect(res.status(), await res.text()).toBe(200);
+         |                                          ^
+      17 | });
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: {"error":"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 503
+
+      14 | test('generates the monthly report', async ({ request }) => {
+      15 |   const res = await request.get('/api/reports/monthly');
+    > 16 |   expect(res.status(), await res.text()).toBe(200);
+         |                                          ^
+      17 | });
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: {"error":"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 503
+
+      14 | test('generates the monthly report', async ({ request }) => {
+      15 |   const res = await request.get('/api/reports/monthly');
+    > 16 |   expect(res.status(), await res.text()).toBe(200);
+         |                                          ^
+      17 | });
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42
+]]>
+</failure>
+</testcase>
+<testcase name="loads the partner dashboard" classname="integrations.spec.js" time="54.304">
+<failure message="integrations.spec.js:19:1 loads the partner dashboard" type="FAILURE">
+<![CDATA[  [chromium] › integrations.spec.js:19:1 › loads the partner dashboard ─────────────────────────────
+
+    TimeoutError: page.goto: Timeout 8000ms exceeded.
+    Call log:
+      - navigating to "http://10.255.255.1/dashboard", waiting until "load"
+
+
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+    > 20 |   await page.goto(PARTNER_URL);
+         |              ^
+      21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();
+      22 | });
+      23 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: page.goto: Timeout 8000ms exceeded.
+    Call log:
+      - navigating to "http://10.255.255.1/dashboard", waiting until "load"
+
+
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+    > 20 |   await page.goto(PARTNER_URL);
+         |              ^
+      21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();
+      22 | });
+      23 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: page.goto: Timeout 8000ms exceeded.
+    Call log:
+      - navigating to "http://10.255.255.1/dashboard", waiting until "load"
+
+
+      18 |
+      19 | test('loads the partner dashboard', async ({ page }) => {
+    > 20 |   await page.goto(PARTNER_URL);
+         |              ^
+      21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();
+      22 | });
+      23 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="todos-api.spec.js" timestamp="2026-11-27T16:09:17.491Z" hostname="chromium" tests="4" failures="3" skipped="0" time="2.159" errors="0">
+<testcase name="deleting a todo removes it" classname="todos-api.spec.js" time="0.046">
+<failure message="todos-api.spec.js:8:1 deleting a todo removes it" type="FAILURE">
+<![CDATA[  [chromium] › todos-api.spec.js:8:1 › deleting a todo removes it ──────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      10 |   expect(del.status()).toBe(200);
+      11 |   const after = await request.get('/api/todos/2');
+    > 12 |   expect(after.status()).toBe(404);
+         |                          ^
+      13 | });
+      14 |
+      15 | test('filters completed todos', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      10 |   expect(del.status()).toBe(200);
+      11 |   const after = await request.get('/api/todos/2');
+    > 12 |   expect(after.status()).toBe(404);
+         |                          ^
+      13 | });
+      14 |
+      15 | test('filters completed todos', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      10 |   expect(del.status()).toBe(200);
+      11 |   const after = await request.get('/api/todos/2');
+    > 12 |   expect(after.status()).toBe(404);
+         |                          ^
+      13 | });
+      14 |
+      15 | test('filters completed todos', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26
+]]>
+</failure>
+</testcase>
+<testcase name="filters completed todos" classname="todos-api.spec.js" time="0.042">
+<failure message="todos-api.spec.js:15:1 filters completed todos" type="FAILURE">
+<![CDATA[  [chromium] › todos-api.spec.js:15:1 › filters completed todos ────────────────────────────────────
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [{"completed": false, "createdAt": "2026-11-27T16:10:15.606Z", "id": 1, "title": "Learn Playwright"}, {"completed": false, "createdAt": "2026-11-27T16:10:15.606Z", "id": 2, "title": "Write API tests"}, {"completed": true, "createdAt": "2026-11-27T16:10:15.606Z", "id": 3, "title": "Master automation"}]
+
+      16 |   const res = await request.get('/api/todos?completed=true');
+      17 |   const todos = await res.json();
+    > 18 |   expect(todos).toHaveLength(1);
+         |                 ^
+      19 | });
+      20 |
+      21 | test('returns a todo with a display title', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [{"completed": false, "createdAt": "2026-11-27T16:10:15.837Z", "id": 1, "title": "Learn Playwright"}, {"completed": false, "createdAt": "2026-11-27T16:10:15.837Z", "id": 2, "title": "Write API tests"}, {"completed": true, "createdAt": "2026-11-27T16:10:15.837Z", "id": 3, "title": "Master automation"}]
+
+      16 |   const res = await request.get('/api/todos?completed=true');
+      17 |   const todos = await res.json();
+    > 18 |   expect(todos).toHaveLength(1);
+         |                 ^
+      19 | });
+      20 |
+      21 | test('returns a todo with a display title', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [{"completed": false, "createdAt": "2026-11-27T16:10:16.068Z", "id": 1, "title": "Learn Playwright"}, {"completed": false, "createdAt": "2026-11-27T16:10:16.068Z", "id": 2, "title": "Write API tests"}, {"completed": true, "createdAt": "2026-11-27T16:10:16.068Z", "id": 3, "title": "Master automation"}]
+
+      16 |   const res = await request.get('/api/todos?completed=true');
+      17 |   const todos = await res.json();
+    > 18 |   expect(todos).toHaveLength(1);
+         |                 ^
+      19 | });
+      20 |
+      21 | test('returns a todo with a display title', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17
+]]>
+</failure>
+</testcase>
+<testcase name="returns a todo with a display title" classname="todos-api.spec.js" time="0.038">
+<failure message="todos-api.spec.js:21:1 returns a todo with a display title" type="FAILURE">
+<![CDATA[  [chromium] › todos-api.spec.js:21:1 › returns a todo with a display title ────────────────────────
+
+    ReferenceError: formatTitle is not defined
+
+      23 |   const todo = await res.json();
+      24 |   // eslint-disable-next-line no-undef
+    > 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');
+         |   ^
+      26 | });
+      27 |
+      28 | test('reports live stats', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    ReferenceError: formatTitle is not defined
+
+      23 |   const todo = await res.json();
+      24 |   // eslint-disable-next-line no-undef
+    > 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');
+         |   ^
+      26 | });
+      27 |
+      28 | test('reports live stats', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    ReferenceError: formatTitle is not defined
+
+      23 |   const todo = await res.json();
+      24 |   // eslint-disable-next-line no-undef
+    > 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');
+         |   ^
+      26 | });
+      27 |
+      28 | test('reports live stats', async ({ request }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3
+]]>
+</failure>
+</testcase>
+<testcase name="reports live stats" classname="todos-api.spec.js" time="2.033">
+</testcase>
+</testsuite>
+<testsuite name="todos-ui.spec.js" timestamp="2026-11-27T16:09:17.491Z" hostname="chromium" tests="5" failures="5" skipped="0" time="33.051" errors="0">
+<testcase name="shows the seeded todos on first load" classname="todos-ui.spec.js" time="9.638">
+<failure message="todos-ui.spec.js:10:1 shows the seeded todos on first load" type="FAILURE">
+<![CDATA[  [chromium] › todos-ui.spec.js:10:1 › shows the seeded todos on first load ────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('todo-item')
+    Expected: 4
+    Received: 3
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 3000ms
+      - waiting for getByTestId('todo-item')
+        7 × locator resolved to 3 elements
+          - unexpected value "3"
+
+
+       9 |
+      10 | test('shows the seeded todos on first load', async ({ page }) => {
+    > 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);
+         |                                               ^
+      12 | });
+      13 |
+      14 | test('adds a todo with the title the user typed', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('todo-item')
+    Expected: 4
+    Received: 3
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 3000ms
+      - waiting for getByTestId('todo-item')
+        7 × locator resolved to 3 elements
+          - unexpected value "3"
+
+
+       9 |
+      10 | test('shows the seeded todos on first load', async ({ page }) => {
+    > 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);
+         |                                               ^
+      12 | });
+      13 |
+      14 | test('adds a todo with the title the user typed', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('todo-item')
+    Expected: 4
+    Received: 3
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 3000ms
+      - waiting for getByTestId('todo-item')
+        7 × locator resolved to 3 elements
+          - unexpected value "3"
+
+
+       9 |
+      10 | test('shows the seeded todos on first load', async ({ page }) => {
+    > 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);
+         |                                               ^
+      12 | });
+      13 |
+      14 | test('adds a todo with the title the user typed', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="adds a todo with the title the user typed" classname="todos-ui.spec.js" time="9.691">
+<failure message="todos-ui.spec.js:14:1 adds a todo with the title the user typed" type="FAILURE">
+<![CDATA[  [chromium] › todos-ui.spec.js:14:1 › adds a todo with the title the user typed ───────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('todo-title-4')
+    Expected: "Buy Milk"
+    Received: "buy milk"
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 3000ms
+      - waiting for getByTestId('todo-title-4')
+        7 × locator resolved to <span class="todo-title" data-testid="todo-title-4">buy milk</span>
+          - unexpected value "buy milk"
+
+
+      15 |   await page.getByTestId('todo-input').fill('Buy Milk');
+      16 |   await page.getByTestId('add-todo-button').click();
+    > 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');
+         |                                                  ^
+      18 | });
+      19 |
+      20 | test('shows the new total right after adding a todo', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('todo-title-4')
+    Expected: "Buy Milk"
+    Received: "buy milk"
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 3000ms
+      - waiting for getByTestId('todo-title-4')
+        5 × locator resolved to <span class="todo-title" data-testid="todo-title-4">buy milk</span>
+          - unexpected value "buy milk"
+
+
+      15 |   await page.getByTestId('todo-input').fill('Buy Milk');
+      16 |   await page.getByTestId('add-todo-button').click();
+    > 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');
+         |                                                  ^
+      18 | });
+      19 |
+      20 | test('shows the new total right after adding a todo', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('todo-title-4')
+    Expected: "Buy Milk"
+    Received: "buy milk"
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 3000ms
+      - waiting for getByTestId('todo-title-4')
+        5 × locator resolved to <span class="todo-title" data-testid="todo-title-4">buy milk</span>
+          - unexpected value "buy milk"
+
+
+      15 |   await page.getByTestId('todo-input').fill('Buy Milk');
+      16 |   await page.getByTestId('add-todo-button').click();
+    > 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');
+         |                                                  ^
+      18 | });
+      19 |
+      20 | test('shows the new total right after adding a todo', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="shows the new total right after adding a todo" classname="todos-ui.spec.js" time="0.612">
+<failure message="todos-ui.spec.js:20:1 shows the new total right after adding a todo" type="FAILURE">
+<![CDATA[  [chromium] › todos-ui.spec.js:20:1 › shows the new total right after adding a todo ───────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "4"
+    Received: "3"
+
+      22 |   await page.getByTestId('add-todo-button').click();
+      23 |   const total = await page.getByTestId('todo-count').textContent();
+    > 24 |   expect(total).toBe('4');
+         |                 ^
+      25 | });
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "4"
+    Received: "3"
+
+      22 |   await page.getByTestId('add-todo-button').click();
+      23 |   const total = await page.getByTestId('todo-count').textContent();
+    > 24 |   expect(total).toBe('4');
+         |                 ^
+      25 | });
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "4"
+    Received: "3"
+
+      22 |   await page.getByTestId('add-todo-button').click();
+      23 |   const total = await page.getByTestId('todo-count').textContent();
+    > 24 |   expect(total).toBe('4');
+         |                 ^
+      25 | });
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="can type into the new todo field" classname="todos-ui.spec.js" time="12.606">
+<failure message="todos-ui.spec.js:27:1 can type into the new todo field" type="FAILURE">
+<![CDATA[  [chromium] › todos-ui.spec.js:27:1 › can type into the new todo field ────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 4000ms exceeded.
+    Call log:
+      - waiting for getByTestId('todo-inputt')
+
+
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+    > 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');
+         |                                         ^
+      29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');
+      30 | });
+      31 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 4000ms exceeded.
+    Call log:
+      - waiting for getByTestId('todo-inputt')
+
+
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+    > 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');
+         |                                         ^
+      29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');
+      30 | });
+      31 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: locator.fill: Timeout 4000ms exceeded.
+    Call log:
+      - waiting for getByTestId('todo-inputt')
+
+
+      26 |
+      27 | test('can type into the new todo field', async ({ page }) => {
+    > 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');
+         |                                         ^
+      29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');
+      30 | });
+      31 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="completes a todo from the list" classname="todos-ui.spec.js" time="0.504">
+<failure message="todos-ui.spec.js:32:1 completes a todo from the list" type="FAILURE">
+<![CDATA[  [chromium] › todos-ui.spec.js:32:1 › completes a todo from the list ──────────────────────────────
+
+    Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:
+        1) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(1)" data-testid="todo-checkbox-1"/> aka getByTestId('todo-checkbox-1')
+        2) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(2)" data-testid="todo-checkbox-2"/> aka getByTestId('todo-checkbox-2')
+        3) <input checked type="checkbox" class="todo-checkbox" onchange="toggleTodo(3)" data-testid="todo-checkbox-3"/> aka getByTestId('todo-checkbox-3')
+
+    Call log:
+      - waiting for locator('.todo-checkbox')
+
+
+      31 |
+      32 | test('completes a todo from the list', async ({ page }) => {
+    > 33 |   await page.locator('.todo-checkbox').check();
+         |                                        ^
+      34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');
+      35 | });
+      36 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:
+        1) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(1)" data-testid="todo-checkbox-1"/> aka getByTestId('todo-checkbox-1')
+        2) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(2)" data-testid="todo-checkbox-2"/> aka getByTestId('todo-checkbox-2')
+        3) <input checked type="checkbox" class="todo-checkbox" onchange="toggleTodo(3)" data-testid="todo-checkbox-3"/> aka getByTestId('todo-checkbox-3')
+
+    Call log:
+      - waiting for locator('.todo-checkbox')
+
+
+      31 |
+      32 | test('completes a todo from the list', async ({ page }) => {
+    > 33 |   await page.locator('.todo-checkbox').check();
+         |                                        ^
+      34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');
+      35 | });
+      36 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/error-context.md
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:
+        1) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(1)" data-testid="todo-checkbox-1"/> aka getByTestId('todo-checkbox-1')
+        2) <input type="checkbox" class="todo-checkbox" onchange="toggleTodo(2)" data-testid="todo-checkbox-2"/> aka getByTestId('todo-checkbox-2')
+        3) <input checked type="checkbox" class="todo-checkbox" onchange="toggleTodo(3)" data-testid="todo-checkbox-3"/> aka getByTestId('todo-checkbox-3')
+
+    Call log:
+      - waiting for locator('.todo-checkbox')
+
+
+      31 |
+      32 | test('completes a todo from the list', async ({ page }) => {
+    > 33 |   await page.locator('.todo-checkbox').check();
+         |                                        ^
+      34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');
+      35 | });
+      36 |
+        at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/error-context.md]]
+
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

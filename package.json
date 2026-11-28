@@ -1,0 +1,25 @@
+{
+  "name": "pr-triage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enable Edge PR Triage: explains CI test failures in one PR comment (real bug / flaky / environment / test code).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "esbuild src/action.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/index.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "triage": "tsx src/cli.ts",
+    "bench": "tsx bench/score.ts"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

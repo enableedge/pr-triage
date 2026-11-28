@@ -1,0 +1,127 @@
+{
+  "engine": "gemini/gemini-3.5-flash",
+  "correct": 12,
+  "total": 12,
+  "rows": [
+    {
+      "title": "notifies the email service when a todo is created",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test failed to resolve hostname 'notify-service.internal.example' due to a DNS lookup failure (getaddrinfo ENOTFOUND)."
+    },
+    {
+      "title": "generates the monthly report",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The API returned HTTP 503 because the reporting database at '10.0.0.5:5432' refused connection."
+    },
+    {
+      "title": "loads the partner dashboard",
+      "expected": "environment",
+      "got": "environment",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "Page navigation to 'http://10.255.255.1/dashboard' timed out because the destination host IP is unreachable."
+    },
+    {
+      "title": "deleting a todo removes it",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The endpoint DELETE '/api/todos/2' did not delete the todo, causing a subsequent GET request to return 200 instead of 404."
+    },
+    {
+      "title": "filters completed todos",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The endpoint GET '/api/todos?completed=true' returned all 3 todos instead of filtering down to only completed items."
+    },
+    {
+      "title": "returns a todo with a display title",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test references 'formatTitle(todo)' on line 25, but 'formatTitle' is not imported or defined in the file."
+    },
+    {
+      "title": "reports live stats",
+      "expected": "flaky",
+      "got": "flaky",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The request timed out after 2000ms on attempt #0 but passed in 13ms on retry without any code changes."
+    },
+    {
+      "title": "shows the seeded todos on first load",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": true,
+      "cause": "The test asserts an expected count of 4 items, but the backend reset endpoint seeds only 3 items."
+    },
+    {
+      "title": "adds a todo with the title the user typed",
+      "expected": "real_bug",
+      "got": "real_bug",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The application modified the entered text casing, returning \"buy milk\" instead of the expected \"Buy Milk\"."
+    },
+    {
+      "title": "shows the new total right after adding a todo",
+      "expected": "flaky",
+      "got": "flaky",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test performs a non-retrying read `textContent()` immediately after clicking the add button, racing with the async DOM update."
+    },
+    {
+      "title": "can type into the new todo field",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The test uses an invalid test ID selector with a typo: `getByTestId('todo-inputt')`."
+    },
+    {
+      "title": "completes a todo from the list",
+      "expected": "test_code",
+      "got": "test_code",
+      "conf": "high",
+      "by": "rule+llm",
+      "ok": true,
+      "ambiguous": false,
+      "cause": "The selector `.todo-checkbox` resolved to 3 elements, violating Playwright's strict mode requirement for single-element actions."
+    }
+  ]
+}

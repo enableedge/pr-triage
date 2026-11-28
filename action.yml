@@ -1,0 +1,37 @@
+name: Enable Edge PR Triage
+description: Explains failed tests in one PR comment - real bug, flaky, environment, or test code - with likely cause and fix.
+author: Enable Edge
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  report:
+    description: Path(s) to Playwright JSON report or JUnit XML files/dirs, comma or newline separated.
+    default: test-results/results.json
+  provider:
+    description: "LLM provider: gemini, groq, openai (any OpenAI-compatible endpoint), ollama, or none (rules only)."
+    default: none
+  model:
+    description: Model name. Defaults depend on the provider.
+    default: ''
+  api-key:
+    description: API key for the provider. Pass it from a secret.
+    default: ''
+  base-url:
+    description: Endpoint for openai-compatible or ollama providers.
+    default: ''
+  github-token:
+    description: Token used to read PR files and post the comment.
+    default: ${{ github.token }}
+  pr-number:
+    description: PR number, if not running on a pull_request event.
+    default: ''
+  max-failures:
+    description: Max distinct failure groups sent to the LLM.
+    default: '25'
+  comment-on-success:
+    description: Post a comment even when nothing failed.
+    default: 'false'
+runs:
+  using: node24
+  main: dist/index.cjs

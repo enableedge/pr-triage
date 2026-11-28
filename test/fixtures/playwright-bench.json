@@ -1,0 +1,1801 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/playwright-qa-framework/triage-bench/playwright.config.js",
+    "rootDir": "/home/runner/work/playwright-qa-framework/triage-bench/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "results/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/playwright-qa-framework/triage-bench/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": {
+      "command": "node ../demo-app/server.js",
+      "url": "http://localhost:3100/api/todos",
+      "reuseExistingServer": false,
+      "env": {
+        "PORT": "3100",
+        "BUG_LOWERCASE_TITLES": "1",
+        "BUG_DELETE_NOOP": "1",
+        "BUG_FILTER_IGNORED": "1",
+        "STATS_COLD_START_MS": "5000",
+        "SIMULATE_DB_DOWN": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "integrations.spec.js",
+      "file": "integrations.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "notifies the email service when a todo is created",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 29,
+                  "error": {
+                    "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 29,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 29,
+                        "line": 10
+                      },
+                      "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n\n   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:09:17.755Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 29,
+                    "line": 10
+                  }
+                },
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13,
+                  "error": {
+                    "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 29,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 29,
+                        "line": 10
+                      },
+                      "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n\n   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:09:18.011Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 29,
+                    "line": 10
+                  }
+                },
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13,
+                  "error": {
+                    "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 29,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 29,
+                        "line": 10
+                      },
+                      "message": "Error: apiRequestContext.post: getaddrinfo ENOTFOUND notify-service.internal.example\nCall log:\n\u001b[2m  - → POST http://notify-service.internal.example/hooks/todo-created\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - content-type: application/json\u001b[22m\n\u001b[2m    - content-length: 31\u001b[22m\n\n\n   8 |   const created = await request.post('/api/todos', { data: { title: 'Send invoice' } });\n   9 |   const todo = await created.json();\n> 10 |   const res = await request.post(NOTIFY_URL, { data: { event: 'todo.created', id: todo.id } });\n     |                             ^\n  11 |   expect(res.ok()).toBeTruthy();\n  12 | });\n  13 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:10:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:09:18.256Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 29,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f98b9488955ab6e097ff-d51ef8e501710a42333a",
+          "file": "integrations.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "generates the monthly report",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15,
+                  "error": {
+                    "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m",
+                    "stack": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 42,
+                      "line": 16
+                    },
+                    "snippet": "  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 42,
+                        "line": 16
+                      },
+                      "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n\n  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:09:18.493Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 42,
+                    "line": 16
+                  }
+                },
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12,
+                  "error": {
+                    "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m",
+                    "stack": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 42,
+                      "line": 16
+                    },
+                    "snippet": "  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 42,
+                        "line": 16
+                      },
+                      "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n\n  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:09:18.791Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 42,
+                    "line": 16
+                  }
+                },
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15,
+                  "error": {
+                    "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m",
+                    "stack": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 42,
+                      "line": 16
+                    },
+                    "snippet": "  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 42,
+                        "line": 16
+                      },
+                      "message": "Error: {\"error\":\"reporting database unavailable: connect ECONNREFUSED 10.0.0.5:5432\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n\n  14 | test('generates the monthly report', async ({ request }) => {\n  15 |   const res = await request.get('/api/reports/monthly');\n> 16 |   expect(res.status(), await res.text()).toBe(200);\n     |                                          ^\n  17 | });\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:16:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:09:19.078Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 42,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f98b9488955ab6e097ff-5917a21de1682e446ad9",
+          "file": "integrations.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "loads the partner dashboard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18148,
+                  "error": {
+                    "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 14,
+                      "line": 20
+                    },
+                    "snippet": "  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 14,
+                        "line": 20
+                      },
+                      "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:09:19.333Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 14,
+                    "line": 20
+                  }
+                },
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18079,
+                  "error": {
+                    "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 14,
+                      "line": 20
+                    },
+                    "snippet": "  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 14,
+                        "line": 20
+                      },
+                      "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:09:37.960Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 14,
+                    "line": 20
+                  }
+                },
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18077,
+                  "error": {
+                    "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                      "column": 14,
+                      "line": 20
+                    },
+                    "snippet": "  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                        "column": 14,
+                        "line": 20
+                      },
+                      "message": "TimeoutError: page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://10.255.255.1/dashboard\", waiting until \"load\"\u001b[22m\n\n\n  18 |\n  19 | test('loads the partner dashboard', async ({ page }) => {\n> 20 |   await page.goto(PARTNER_URL);\n     |              ^\n  21 |   await expect(page.getByRole('heading', { name: 'Partner dashboard' })).toBeVisible();\n  22 | });\n  23 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js:20:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:09:56.436Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/integrations.spec.js",
+                    "column": 14,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f98b9488955ab6e097ff-fd5d824beff8b5923c1b",
+          "file": "integrations.spec.js",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "todos-api.spec.js",
+      "file": "todos-api.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "deleting a todo removes it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 26,
+                      "line": 12
+                    },
+                    "snippet": "  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 26,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:14.890Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 26,
+                    "line": 12
+                  }
+                },
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 26,
+                      "line": 12
+                    },
+                    "snippet": "  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 26,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:15.123Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 26,
+                    "line": 12
+                  }
+                },
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 26,
+                      "line": 12
+                    },
+                    "snippet": "  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 26,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  10 |   expect(del.status()).toBe(200);\n  11 |   const after = await request.get('/api/todos/2');\n> 12 |   expect(after.status()).toBe(404);\n     |                          ^\n  13 | });\n  14 |\n  15 | test('filters completed todos', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:12:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:15.356Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 26,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9a4bb47b40141b690822-a012f101a76c849873cc",
+          "file": "todos-api.spec.js",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "filters completed todos",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 17,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 17,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.606Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n\n  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:15.594Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 17,
+                    "line": 18
+                  }
+                },
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 17,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 17,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:15.837Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n\n  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:15.825Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 17,
+                    "line": 18
+                  }
+                },
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 17,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 17,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m3\u001b[39m\nReceived array:  \u001b[31m[{\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 1, \"title\": \"Learn Playwright\"}, {\"completed\": false, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 2, \"title\": \"Write API tests\"}, {\"completed\": true, \"createdAt\": \"2026-11-27T16:10:16.068Z\", \"id\": 3, \"title\": \"Master automation\"}]\u001b[39m\n\n  16 |   const res = await request.get('/api/todos?completed=true');\n  17 |   const todos = await res.json();\n> 18 |   expect(todos).toHaveLength(1);\n     |                 ^\n  19 | });\n  20 |\n  21 | test('returns a todo with a display title', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:18:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:16.055Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 17,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9a4bb47b40141b690822-11f21325a00aece703ec",
+          "file": "todos-api.spec.js",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "returns a todo with a display title",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13,
+                  "error": {
+                    "message": "ReferenceError: formatTitle is not defined",
+                    "stack": "ReferenceError: formatTitle is not defined\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 3,
+                      "line": 25
+                    },
+                    "snippet": "  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 3,
+                        "line": 25
+                      },
+                      "message": "ReferenceError: formatTitle is not defined\n\n  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:16.288Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 3,
+                    "line": 25
+                  }
+                },
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12,
+                  "error": {
+                    "message": "ReferenceError: formatTitle is not defined",
+                    "stack": "ReferenceError: formatTitle is not defined\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 3,
+                      "line": 25
+                    },
+                    "snippet": "  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 3,
+                        "line": 25
+                      },
+                      "message": "ReferenceError: formatTitle is not defined\n\n  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:16.520Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 3,
+                    "line": 25
+                  }
+                },
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13,
+                  "error": {
+                    "message": "ReferenceError: formatTitle is not defined",
+                    "stack": "ReferenceError: formatTitle is not defined\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 3,
+                      "line": 25
+                    },
+                    "snippet": "  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 3,
+                        "line": 25
+                      },
+                      "message": "ReferenceError: formatTitle is not defined\n\n  23 |   const todo = await res.json();\n  24 |   // eslint-disable-next-line no-undef\n> 25 |   expect(formatTitle(todo)).toBe('#1 Learn Playwright');\n     |   ^\n  26 | });\n  27 |\n  28 | test('reports live stats', async ({ request }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:25:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:16.750Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 3,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9a4bb47b40141b690822-b84e813cca46dcecec81",
+          "file": "todos-api.spec.js",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "reports live stats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2020,
+                  "error": {
+                    "message": "TimeoutError: apiRequestContext.get: Timeout 2000ms exceeded.\nCall log:\n\u001b[2m  - → GET http://localhost:3100/api/stats\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                    "stack": "TimeoutError: apiRequestContext.get: Timeout 2000ms exceeded.\nCall log:\n\u001b[2m  - → GET http://localhost:3100/api/stats\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:29:29",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                      "column": 29,
+                      "line": 29
+                    },
+                    "snippet": "  27 |\n  28 | test('reports live stats', async ({ request }) => {\n> 29 |   const res = await request.get('/api/stats', { timeout: 2000 });\n     |                             ^\n  30 |   expect(await res.json()).toMatchObject({ total: 3 });\n  31 | });\n  32 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                        "column": 29,
+                        "line": 29
+                      },
+                      "message": "TimeoutError: apiRequestContext.get: Timeout 2000ms exceeded.\nCall log:\n\u001b[2m  - → GET http://localhost:3100/api/stats\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.7499.4 Safari/537.36\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  27 |\n  28 | test('reports live stats', async ({ request }) => {\n> 29 |   const res = await request.get('/api/stats', { timeout: 2000 });\n     |                             ^\n  30 |   expect(await res.json()).toMatchObject({ total: 3 });\n  31 | });\n  32 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js:29:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:16.983Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-api.spec.js",
+                    "column": 29,
+                    "line": 29
+                  }
+                },
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:19.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "9a4bb47b40141b690822-3542042a1010143677f9",
+          "file": "todos-api.spec.js",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "todos-ui.spec.js",
+      "file": "todos-ui.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shows the seeded todos on first load",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3240,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 47,
+                      "line": 11
+                    },
+                    "snippet": "   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 47,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n\n   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:19.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 47,
+                    "line": 11
+                  }
+                },
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3195,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 47,
+                      "line": 11
+                    },
+                    "snippet": "   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 47,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n\n   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:22.871Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 47,
+                    "line": 11
+                  }
+                },
+                {
+                  "workerIndex": 21,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3203,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 47,
+                      "line": 11
+                    },
+                    "snippet": "   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 47,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-item')\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-item')\u001b[22m\n\u001b[2m    7 × locator resolved to 3 elements\u001b[22m\n\u001b[2m      - unexpected value \"3\"\u001b[22m\n\n\n   9 |\n  10 | test('shows the seeded todos on first load', async ({ page }) => {\n> 11 |   await expect(page.getByTestId('todo-item')).toHaveCount(4);\n     |                                               ^\n  12 | });\n  13 |\n  14 | test('adds a todo with the title the user typed', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:11:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:26.375Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-seeded-todos-on-first-load-chromium-retry2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 47,
+                    "line": 11
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f75fca93ea19f4a5b3af-edcdafb1287d1af01138",
+          "file": "todos-ui.spec.js",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "adds a todo with the title the user typed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 22,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3245,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    7 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    7 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 50,
+                      "line": 17
+                    },
+                    "snippet": "  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 50,
+                        "line": 17
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    7 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n\n  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:29.891Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 50,
+                    "line": 17
+                  }
+                },
+                {
+                  "workerIndex": 23,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3230,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 50,
+                      "line": 17
+                    },
+                    "snippet": "  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 50,
+                        "line": 17
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n\n  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:33.447Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 50,
+                    "line": 17
+                  }
+                },
+                {
+                  "workerIndex": 24,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3216,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 50,
+                      "line": 17
+                    },
+                    "snippet": "  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 50,
+                        "line": 17
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('todo-title-4')\nExpected: \u001b[32m\"\u001b[7mB\u001b[27muy \u001b[7mM\u001b[27milk\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mb\u001b[27muy \u001b[7mm\u001b[27milk\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('todo-title-4')\u001b[22m\n\u001b[2m    5 × locator resolved to <span class=\"todo-title\" data-testid=\"todo-title-4\">buy milk</span>\u001b[22m\n\u001b[2m      - unexpected value \"buy milk\"\u001b[22m\n\n\n  15 |   await page.getByTestId('todo-input').fill('Buy Milk');\n  16 |   await page.getByTestId('add-todo-button').click();\n> 17 |   await expect(page.getByTestId('todo-title-4')).toHaveText('Buy Milk');\n     |                                                  ^\n  18 | });\n  19 |\n  20 | test('shows the new total right after adding a todo', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:17:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:36.993Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-adds-a-todo-with-the-title-the-user-typed-chromium-retry2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 50,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f75fca93ea19f4a5b3af-56b0faebb086f4520b98",
+          "file": "todos-ui.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "shows the new total right after adding a todo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 25,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 210,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 17,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 17,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n\n  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:40.517Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 17,
+                    "line": 24
+                  }
+                },
+                {
+                  "workerIndex": 26,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 192,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 17,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 17,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n\n  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:41.030Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 17,
+                    "line": 24
+                  }
+                },
+                {
+                  "workerIndex": 27,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 210,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 17,
+                      "line": 24
+                    },
+                    "snippet": "  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 17,
+                        "line": 24
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"4\"\u001b[39m\nReceived: \u001b[31m\"3\"\u001b[39m\n\n  22 |   await page.getByTestId('add-todo-button').click();\n  23 |   const total = await page.getByTestId('todo-count').textContent();\n> 24 |   expect(total).toBe('4');\n     |                 ^\n  25 | });\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:24:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:41.526Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-shows-the-new-total-right-after-adding-a-todo-chromium-retry2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 17,
+                    "line": 24
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f75fca93ea19f4a5b3af-e0efb81f03de65c7fce9",
+          "file": "todos-ui.spec.js",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "can type into the new todo field",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 28,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4202,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 41,
+                      "line": 28
+                    },
+                    "snippet": "  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 41,
+                        "line": 28
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:42.038Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 41,
+                    "line": 28
+                  }
+                },
+                {
+                  "workerIndex": 29,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4215,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 41,
+                      "line": 28
+                    },
+                    "snippet": "  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 41,
+                        "line": 28
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:46.546Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 41,
+                    "line": 28
+                  }
+                },
+                {
+                  "workerIndex": 30,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4189,
+                  "error": {
+                    "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 41,
+                      "line": 28
+                    },
+                    "snippet": "  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 41,
+                        "line": 28
+                      },
+                      "message": "TimeoutError: locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('todo-inputt')\u001b[22m\n\n\n  26 |\n  27 | test('can type into the new todo field', async ({ page }) => {\n> 28 |   await page.getByTestId('todo-inputt').fill('Water the plants');\n     |                                         ^\n  29 |   await expect(page.getByTestId('todo-input')).toHaveValue('Water the plants');\n  30 | });\n  31 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:28:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:51.075Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-can-type-into-the-new-todo-field-chromium-retry2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 41,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f75fca93ea19f4a5b3af-5e8ec110521648a80038",
+          "file": "todos-ui.spec.js",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "completes a todo from the list",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 31,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 165,
+                  "error": {
+                    "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n",
+                    "stack": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 40,
+                      "line": 33
+                    },
+                    "snippet": "  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 40,
+                        "line": 33
+                      },
+                      "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n\n  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:10:55.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 40,
+                    "line": 33
+                  }
+                },
+                {
+                  "workerIndex": 32,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 167,
+                  "error": {
+                    "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n",
+                    "stack": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 40,
+                      "line": 33
+                    },
+                    "snippet": "  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 40,
+                        "line": 33
+                      },
+                      "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n\n  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-11-27T16:10:56.034Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 40,
+                    "line": 33
+                  }
+                },
+                {
+                  "workerIndex": 33,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 172,
+                  "error": {
+                    "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n",
+                    "stack": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40",
+                    "location": {
+                      "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                      "column": 40,
+                      "line": 33
+                    },
+                    "snippet": "  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                        "column": 40,
+                        "line": 33
+                      },
+                      "message": "Error: locator.check: Error: strict mode violation: locator('.todo-checkbox') resolved to 3 elements:\n    1) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(1)\" data-testid=\"todo-checkbox-1\"/> aka getByTestId('todo-checkbox-1')\n    2) <input type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(2)\" data-testid=\"todo-checkbox-2\"/> aka getByTestId('todo-checkbox-2')\n    3) <input checked type=\"checkbox\" class=\"todo-checkbox\" onchange=\"toggleTodo(3)\" data-testid=\"todo-checkbox-3\"/> aka getByTestId('todo-checkbox-3')\n\nCall log:\n\u001b[2m  - waiting for locator('.todo-checkbox')\u001b[22m\n\n\n  31 |\n  32 | test('completes a todo from the list', async ({ page }) => {\n> 33 |   await page.locator('.todo-checkbox').check();\n     |                                        ^\n  34 |   await expect(page.getByTestId('completed-count')).toHaveText('2');\n  35 | });\n  36 |\n    at /home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js:33:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 2,
+                  "startTime": "2026-11-27T16:10:56.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/playwright-qa-framework/triage-bench/results/artifacts/todos-ui-completes-a-todo-from-the-list-chromium-retry2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/playwright-qa-framework/triage-bench/tests/todos-ui.spec.js",
+                    "column": 40,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f75fca93ea19f4a5b3af-bff5cc0eeb24378bfa05",
+          "file": "todos-ui.spec.js",
+          "line": 32,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T16:09:16.833Z",
+    "duration": 99938.44099999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 1
+  }
+}

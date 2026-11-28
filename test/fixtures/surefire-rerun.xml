@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.enableedge.LoginTest" tests="3" failures="1" errors="0" skipped="0">
+  <testcase name="loginWithValidUser" classname="com.enableedge.LoginTest" time="2.1">
+    <flakyFailure message="Expected condition failed: waiting for visibility of element located by By.id: dashboard" type="org.openqa.selenium.TimeoutException">org.openqa.selenium.TimeoutException: Expected condition failed
+	at com.enableedge.LoginTest.loginWithValidUser(LoginTest.java:42)</flakyFailure>
+  </testcase>
+  <testcase name="showsProfileName" classname="com.enableedge.LoginTest" time="0.8">
+    <failure message="expected [Asha] but found [asha]" type="java.lang.AssertionError">java.lang.AssertionError: expected [Asha] but found [asha]
+	at com.enableedge.LoginTest.showsProfileName(LoginTest.java:57)</failure>
+    <rerunFailure message="expected [Asha] but found [asha]" type="java.lang.AssertionError">same</rerunFailure>
+  </testcase>
+  <testcase name="logout" classname="com.enableedge.LoginTest" time="0.4"/>
+</testsuite>
