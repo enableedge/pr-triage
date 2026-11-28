@@ -63,6 +63,11 @@ test('high-strength rule overrides a disagreeing LLM; LLM decides ambiguous case
   assert.equal(by('can type into the new todo field').verdict, 'real_bug'); // low-strength rule: LLM decides
 });
 
+test('llm json parsing tolerates trailing text and a second object', () => {
+  const items = parseLlmJson('{"results":[{"id":"a","category":"flaky","cause":"x {y} \\"z\\""}]}\n\n{"note":"extra"}');
+  assert.equal(items[0]!.category, 'flaky');
+});
+
 test('llm json parsing tolerates code fences', () => {
   assert.equal(parseLlmJson('```json\n{"results":[{"id":"a","category":"flaky"}]}\n```')[0]!.category, 'flaky');
 });

@@ -4852,11 +4852,25 @@ ${p}`);
   }
   return parts.join("\n");
 }
+function firstJsonObject(text2) {
+  const start = text2.indexOf("{");
+  if (start < 0) return text2;
+  let depth = 0;
+  let inStr = false;
+  for (let i = start; i < text2.length; i++) {
+    const c = text2[i];
+    if (inStr) {
+      if (c === "\\") i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return text2.slice(start, i + 1);
+  }
+  return text2.slice(start);
+}
 function parseLlmJson(text2) {
-  const cleaned = text2.replace(/^```(json)?/m, "").replace(/```\s*$/m, "").trim();
-  const start = cleaned.indexOf("{");
-  const end = cleaned.lastIndexOf("}");
-  const obj = JSON.parse(start >= 0 ? cleaned.slice(start, end + 1) : cleaned);
+  const cleaned = text2.replace(/```(json)?/g, "").trim();
+  const obj = JSON.parse(cleaned.trimStart().startsWith("[") ? cleaned : firstJsonObject(cleaned));
   return Array.isArray(obj) ? obj : obj.results ?? [];
 }
 function ruleResult(id, signals) {
@@ -4918,9 +4932,14 @@ async function triage(run, opts = {}) {
       ].join("\n");
       try {
         const t0 = Date.now();
-        const raw = await opts.llm.complete(SYSTEM_PROMPT, user);
+        let items;
+        try {
+          items = parseLlmJson(await opts.llm.complete(SYSTEM_PROMPT, user));
+        } catch (e) {
+          log(`llm batch ${i / batchSize + 1} retrying after: ${e.message}`);
+          items = parseLlmJson(await opts.llm.complete(SYSTEM_PROMPT, user));
+        }
         log(`llm batch ${i / batchSize + 1}: ${Date.now() - t0}ms, ${user.length} chars in`);
-        const items = parseLlmJson(raw);
         batch.forEach((g, idx) => {
           const it = items.find((x) => x.id === g.key) ?? items[idx];
           if (!it) return;

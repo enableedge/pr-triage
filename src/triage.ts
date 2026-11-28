@@ -127,11 +127,27 @@ function changeSummary(change?: ChangeContext): string {
 
 interface LlmItem { id?: string; category?: string; confidence?: string; cause?: string; fix?: string }
 
+/** First balanced JSON object in the text (models sometimes add prose or a second object after it). */
+function firstJsonObject(text: string): string {
+  const start = text.indexOf('{');
+  if (start < 0) return text;
+  let depth = 0;
+  let inStr = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (inStr) {
+      if (c === '\\') i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return text.slice(start, i + 1);
+  }
+  return text.slice(start);
+}
+
 export function parseLlmJson(text: string): LlmItem[] {
-  const cleaned = text.replace(/^```(json)?/m, '').replace(/```\s*$/m, '').trim();
-  const start = cleaned.indexOf('{');
-  const end = cleaned.lastIndexOf('}');
-  const obj = JSON.parse(start >= 0 ? cleaned.slice(start, end + 1) : cleaned) as { results?: LlmItem[] } | LlmItem[];
+  const cleaned = text.replace(/```(json)?/g, '').trim();
+  const obj = JSON.parse(cleaned.trimStart().startsWith('[') ? cleaned : firstJsonObject(cleaned)) as { results?: LlmItem[] } | LlmItem[];
   return Array.isArray(obj) ? obj : obj.results ?? [];
 }
 
@@ -191,9 +207,14 @@ export async function triage(run: TestRun, opts: TriageOptions = {}): Promise<Tr
       ].join('\n');
       try {
         const t0 = Date.now();
-        const raw = await opts.llm.complete(SYSTEM_PROMPT, user);
+        let items: LlmItem[];
+        try {
+          items = parseLlmJson(await opts.llm.complete(SYSTEM_PROMPT, user));
+        } catch (e) {
+          log(`llm batch ${i / batchSize + 1} retrying after: ${(e as Error).message}`);
+          items = parseLlmJson(await opts.llm.complete(SYSTEM_PROMPT, user));
+        }
         log(`llm batch ${i / batchSize + 1}: ${Date.now() - t0}ms, ${user.length} chars in`);
-        const items = parseLlmJson(raw);
         batch.forEach((g, idx) => {
           // Prefer id match; fall back to position (small models sometimes mangle ids).
           const it = items.find((x) => x.id === g.key) ?? items[idx];
